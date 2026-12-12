@@ -7,9 +7,13 @@
 <meta name="description" content="Сохранённые упражнения и недавно просмотренные — в этом браузере, без регистрации.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://bahon5050-tech.github.io/gymplan/ru/izbrannoe/">
+<link rel="alternate" hreflang="ru" href="https://bahon5050-tech.github.io/gymplan/ru/izbrannoe/">
+<link rel="alternate" hreflang="en" href="https://bahon5050-tech.github.io/gymplan/en/saved/">
+<link rel="alternate" hreflang="x-default" href="https://bahon5050-tech.github.io/gymplan/en/saved/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gym Plan">
 <meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Избранное | Gym Plan">
 <meta property="og:description" content="Сохранённые упражнения и недавно просмотренные — в этом браузере, без регистрации.">
 <meta property="og:url" content="https://bahon5050-tech.github.io/gymplan/ru/izbrannoe/">
@@ -216,7 +220,11 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
 .mast{background:#0B0D14;color:#fff}
 .mrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 10px;padding-top:12px;padding-bottom:12px}
 .mrow .brand{flex:1;min-width:0}
+/* narrow phones: «GYM PLAN» that does not fit next to the buttons drops to a hidden second line instead of running under them */
+@media(max-width:879px){.mrow .brand{flex-wrap:wrap;height:36px;overflow:hidden}}
 .macts{display:flex;align-items:center;gap:8px}
+.lang{flex:none;display:grid;place-items:center;min-width:40px;height:40px;padding:0 9px;border-radius:13px;background:var(--glass);border:1px solid rgba(255,255,255,.14);color:#fff;font:900 12.5px/1 M,system-ui,sans-serif;letter-spacing:.08em;transition:border-color .2s,background .2s}
+.lang:hover{border-color:rgba(255,138,61,.5);background:rgba(255,106,31,.14)}
 .mast .get{background:linear-gradient(135deg,#FF8A3D,#E5500E);border:0;padding:12px 16px;box-shadow:0 8px 22px -8px rgba(255,106,31,.85)}
 .msearch{order:3;flex:1 1 100%;display:flex;align-items:center;height:48px;border-radius:13px;background:#fff;color:#6B7080;font-size:16px;line-height:1;overflow:hidden;box-shadow:0 12px 30px -16px rgba(255,106,31,.7)}
 .msearch span{flex:1;padding:0 15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -245,7 +253,7 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
 .acover::after{content:"";position:absolute;left:18%;right:18%;bottom:9%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,61,.55),transparent);mix-blend-mode:screen;pointer-events:none}
 .acover figcaption{display:none}
 .ahtext{position:relative;z-index:1;margin-top:-34px;padding-bottom:30px}
-.atitle{margin:0 0 16px;font:700 clamp(44px,13.6vw,92px)/.95 O,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.004em;color:#fff;background:none;-webkit-background-clip:border-box;background-clip:border-box;text-wrap:balance;overflow-wrap:break-word;hyphens:manual;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.atitle{margin:0 0 16px;font:700 clamp(44px,13.6vw,92px)/1.04 O,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.004em;color:#fff;background:none;-webkit-background-clip:border-box;background-clip:border-box;text-wrap:balance;overflow-wrap:break-word;hyphens:manual;text-shadow:0 4px 30px rgba(0,0,0,.45)}
 .atitle em{font-style:normal;color:#FF8A3D}
 .ameta2{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0;font:700 12.5px/1.3 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#C9CCD6}
 .ameta2 span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
@@ -302,6 +310,7 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
 .shb.tg{background:#2AABEE}
 .shb.wa{background:#25D366}
 .shb.vk{background:#0077FF;font:800 15px/1 system-ui,sans-serif;letter-spacing:.02em}
+.shb.tw{background:#000;font:800 17px/1 system-ui,sans-serif}
 .shb.cp{background:#16181E}
 .aex{margin:46px 0 0}
 .exg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
@@ -355,6 +364,8 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
 .fbot{margin-top:38px;padding:20px 0 32px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;line-height:1.55}
 .fbot p{margin:0 0 6px}
 .fbot a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px}
+.fbot .flang{margin-bottom:12px}
+.fbot .fl{color:#fff;font-weight:700}
 @media(min-width:720px){.fgrid{grid-template-columns:1.5fr 1fr 1fr 1fr}.fb{grid-column:auto}}
 .tiles.arts{margin-bottom:34px}
 .tile.art{padding-top:0}
@@ -543,7 +554,7 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
  <div class="w2 mrow">
   <a class="brand" href="/gymplan/ru/"><img src="/gymplan/assets/icon-96.webp" alt="" width="36" height="36"><span>GYM PLAN</span></a>
   <a class="msearch" href="/gymplan/ru/uprazhneniya/" data-search><span>Найти упражнение</span><kbd>/</kbd><i><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.8 4.8-1.5 1.5-4.8-4.8A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg></i></a>
-  <div class="macts"><a class="ib" href="/gymplan/ru/izbrannoe/" aria-label="Избранное"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2-4.6-4.4 6.3-.9Z"/></svg><b data-favn hidden></b></a><a class="get" href="https://play.google.com/store/apps/details?id=com.kbfitness.gymplan&utm_source=site&utm_medium=favorites&utm_campaign=saved">Скачать</a></div>
+  <div class="macts"><a class="lang" href="/gymplan/en/saved/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a><a class="ib" href="/gymplan/ru/izbrannoe/" data-favlink aria-label="Избранное"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2-4.6-4.4 6.3-.9Z"/></svg><b data-favn hidden></b></a><a class="get" href="https://play.google.com/store/apps/details?id=com.kbfitness.gymplan&utm_source=site&utm_medium=favorites&utm_campaign=saved">Скачать</a></div>
  </div>
  <nav class="mnav" aria-label="Разделы"><div class="w2"><a href="/gymplan/ru/uprazhneniya/">Упражнения</a><a href="/gymplan/ru/stati/">Статьи</a><a href="/gymplan/ru/#myshtsy">Карта мышц</a><a href="/gymplan/ru/kalkulyator-1pm/">Калькулятор 1ПМ</a><a href="/gymplan/ru/izbrannoe/" aria-current="page">Избранное</a><a class="mapp" href="https://play.google.com/store/apps/details?id=com.kbfitness.gymplan&utm_source=site&utm_medium=favorites&utm_campaign=saved"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13Zm-7 15h16v2H4z"/></svg>Приложение</a></div></nav>
 </header>
@@ -593,10 +604,10 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
   </div>
   <nav aria-label="Разделы сайта"><h4>Разделы</h4><a href="/gymplan/ru/uprazhneniya/">Упражнения</a><a href="/gymplan/ru/stati/">Статьи</a><a href="/gymplan/ru/#myshtsy">Карта мышц</a><a href="/gymplan/ru/kalkulyator-1pm/">Калькулятор 1ПМ</a><a href="/gymplan/ru/izbrannoe/">Избранное</a></nav>
   <nav aria-label="Группы мышц"><h4>Мышцы</h4><a href="/gymplan/ru/uprazhneniya/grud/">Грудь</a><a href="/gymplan/ru/uprazhneniya/spina/">Спина</a><a href="/gymplan/ru/uprazhneniya/plechi/">Плечи</a><a href="/gymplan/ru/uprazhneniya/ruki/">Руки</a><a href="/gymplan/ru/uprazhneniya/nogi/">Ноги</a><a href="/gymplan/ru/uprazhneniya/yagoditsy/">Ягодицы</a><a href="/gymplan/ru/uprazhneniya/press/">Пресс</a><a href="/gymplan/ru/uprazhneniya/kardio/">Кардио</a></nav>
-  <nav aria-label="Документы"><h4>Документы</h4><a href="/gymplan/privacy.html">Конфиденциальность</a><a href="/gymplan/terms.html">Условия</a><a href="/gymplan/ru/licenzii/">Лицензии</a></nav>
+  <nav aria-label="Документы"><h4>Документы</h4><a href="/gymplan/privacy.html">Конфиденциальность</a><a href="/gymplan/terms.html">Условия</a><a href="/gymplan/delete.html">Удаление данных</a><a href="/gymplan/ru/licenzii/">Лицензии</a><a href="mailto:bakytzhank90@gmail.com">Написать нам</a></nav>
  </div>
  <div class="w2"><div class="fbot">
-  <p>Советы по технике и статьи — общая информация, они не заменяют врача. Если появилась боль, остановитесь.</p>
+  <p class="flang"><a class="fl" href="/gymplan/en/saved/" hreflang="en" lang="en" data-lang="en">English version</a></p><p>Советы по технике и статьи — общая информация, они не заменяют врача. Если появилась боль, остановитесь.</p>
   <p>© 2026 KB Fitness Apps. Анимации упражнений и тексты — наши. Контуры карты мышц — react-native-body-highlighter (MIT), шрифты — Montserrat и Oswald (OFL), <a href="/gymplan/ru/licenzii/">подробнее</a>.</p>
  </div></div>
 </footer>
@@ -650,7 +661,14 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
     });
   });
 })();
+(function () {
+  // «EN» / «RU»: the reader's choice; the root page opens this site next time.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('[data-lang]');
+    if (a) { try { localStorage.setItem('gp.lang', a.getAttribute('data-lang')); } catch (_) { /* blocked */ } }
+  });
+})();
 </script>
-<script src="/gymplan/assets/app.js?v=e57a7c7d" defer></script>
+<script src="/gymplan/assets/app.js?v=0e56c476" defer></script>
 </body>
 </html>

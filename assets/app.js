@@ -3,6 +3,28 @@
 (() => {
   'use strict';
   const root = document.documentElement.getAttribute('data-root') || '';
+  // Two sites: the page's language picks the texts, data.json and the links.
+  const en = document.documentElement.lang === 'en';
+  const base = root + (en ? '/en' : '/ru');
+  const T = en ? {
+    save: 'Save', saved: 'Saved', added: 'Saved', open: 'Open', removed: 'Removed from saved', unfav: 'Remove from saved: ',
+    fav: '/saved/', calc: '/1rm-calculator/', calcName: '1RM calculator', cat: '/exercises/',
+    recent: 'Recently viewed', groups: 'Muscle groups', tools: 'Tools',
+    none: (q) => 'Nothing found for “' + q + '”', noneHint: 'Try something shorter: “press”, “squat”, “row”. Or choose a muscle group:',
+    fail: 'Could not load the list', failHint: (u) => 'Check your connection. All exercises are <a href="' + u + '">in the catalog</a>.',
+    search: 'Exercise search', find: 'Find an exercise', close: 'Close search', also: 'Also works in:', more: (k) => k + ' more',
+    kg: ' kg', w0: 'Enter a weight', w500: 'No more than 500 kg', r0: 'Enter the reps', r12: 'The formula does not work above 12 reps: too inaccurate',
+    copied: 'Link copied', nocopy: 'Could not copy: ',
+  } : {
+    save: 'В избранное', saved: 'В избранном', added: 'Добавлено в избранное', open: 'Открыть', removed: 'Убрано из избранного', unfav: 'Убрать из избранного: ',
+    fav: '/izbrannoe/', calc: '/kalkulyator-1pm/', calcName: 'Калькулятор 1ПМ', cat: '/uprazhneniya/',
+    recent: 'Недавно смотрели', groups: 'Группы мышц', tools: 'Инструменты',
+    none: (q) => 'Ничего не нашли по «' + q + '»', noneHint: 'Попробуйте короче: «жим», «присед», «тяга». Или выберите группу мышц:',
+    fail: 'Не удалось загрузить список', failHint: (u) => 'Проверьте интернет. Все упражнения — <a href="' + u + '">в каталоге</a>.',
+    search: 'Поиск упражнений', find: 'Найти упражнение', close: 'Закрыть поиск', also: 'Также работает:', more: (k) => 'Ещё ' + k,
+    kg: ' кг', w0: 'Введите вес', w500: 'Не больше 500 кг', r0: 'Введите повторения', r12: 'Больше 12 повторений формула не считает: слишком неточно',
+    copied: 'Ссылка скопирована', nocopy: 'Не удалось скопировать: ',
+  };
   const $ = (s, el) => (el || document).querySelector(s);
   const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -10,7 +32,7 @@
     const m = n % 10, h = n % 100;
     return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c;
   };
-  const words = (n) => n + ' ' + plural(n, 'упражнение', 'упражнения', 'упражнений');
+  const words = (n) => n + ' ' + (en ? (n === 1 ? 'exercise' : 'exercises') : plural(n, 'упражнение', 'упражнения', 'упражнений'));
 
   // ---------------------------------------------------------------- storage
   const canStore = (() => {
@@ -23,7 +45,7 @@
   const FAV = 'gp.fav', REC = 'gp.recent';
 
   let dataP = null;
-  const data = () => dataP || (dataP = fetch(root + '/ru/data.json')
+  const data = () => dataP || (dataP = fetch(base + '/data.json')
     .then((r) => r.json())
     .then((d) => { d.by = {}; d.ex.forEach((x) => { d.by[x.i] = x; }); return d; })
     .catch((err) => { dataP = null; throw err; }));
@@ -56,20 +78,20 @@
     badge();
     return !on;
   };
-  if (!canStore) $$('[data-fav], .ib[href$="/izbrannoe/"]').forEach((el) => { el.hidden = true; });
+  if (!canStore) $$('[data-fav], [data-favlink]').forEach((el) => { el.hidden = true; });
   $$('[data-fav]').forEach((b) => {
     const id = b.getAttribute('data-fav');
     const paint = () => {
       const on = favs().indexOf(id) >= 0;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      $('span', b).textContent = on ? 'В избранном' : 'В избранное';
+      $('span', b).textContent = on ? T.saved : T.save;
     };
     paint();
     b.addEventListener('click', () => {
       const on = toggleFav(id);
       paint();
       b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
-      toast(on ? 'Добавлено в избранное <a href="' + root + '/ru/izbrannoe/">Открыть</a>' : 'Убрано из избранного');
+      toast(on ? T.added + ' <a href="' + base + T.fav + '">' + T.open + '</a>' : T.removed);
     });
   });
   badge();
@@ -96,7 +118,7 @@
       const render = () => {
         const xs = favs().map((i) => d.by[i]).filter(Boolean);
         $('[data-favlist]').innerHTML = xs.map((x) => '<div class="fcard">' + card(x) +
-          '<button type="button" class="unfav" data-unfav="' + x.i + '" aria-label="Убрать из избранного: ' + esc(x.n) +
+          '<button type="button" class="unfav" data-unfav="' + x.i + '" aria-label="' + T.unfav + esc(x.n) +
           '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2-4.6-4.4 6.3-.9Z"/></svg></button></div>').join('');
         $('[data-favempty]').hidden = xs.length > 0;
         $('[data-favcount]').textContent = xs.length ? ' · ' + xs.length : '';
@@ -107,7 +129,7 @@
       render();
       favPage.addEventListener('click', (ev) => {
         const u = ev.target.closest('[data-unfav]');
-        if (u) { toggleFav(u.getAttribute('data-unfav')); render(); toast('Убрано из избранного'); }
+        if (u) { toggleFav(u.getAttribute('data-unfav')); render(); toast(T.removed); }
         if (ev.target.closest('[data-recclear]')) { put(REC, []); render(); }
       });
     }).catch(() => {});
@@ -122,18 +144,20 @@
   const prep = (d) => index || (index = d.ex.map((x) => ({
     x,
     f: [[x.n, 10], [x.a.join(' '), 8], [x.e, 7], [x.g, 4], [x.q.join(' '), 3]]
-      .map(([s, w]) => { const n = norm(s); return [n, w, n.split(' ')]; }),
+      // Neighbouring words also joined: «pullup» finds «Pull-ups».
+      .map(([s, w]) => { const n = norm(s), t = n.split(' '); return [n, w, t.concat(t.slice(1).map((y, i) => t[i] + y))]; }),
     // Muscles one by one: the first is the main target and weighs more.
     m: x.k.split(',').map(norm).filter(Boolean).map((s, i) => [s.split(' '), i ? 3 : 6]),
   })));
-  // Edit distance of at most one (one typo).
+  // Edit distance of at most one (one typo; two swapped letters count as one: «sqaut»).
   const near = (a, b) => {
     if (Math.abs(a.length - b.length) > 1) return false;
     let i = 0, j = 0, e = 0;
     while (i < a.length && j < b.length) {
       if (a[i] === b[j]) { i++; j++; continue; }
       if (++e > 1) return false;
-      if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; }
+      if (a.length > b.length) i++; else if (a.length < b.length) j++;
+      else if (a[i] === b[j + 1] && a[i + 1] === b[j]) { i += 2; j += 2; } else { i++; j++; }
     }
     return e + (a.length - i) + (b.length - j) <= 1;
   };
@@ -199,18 +223,18 @@
     const q = inp.value.trim();
     if (!q) {
       const rec = get(REC).map((i) => d.by[i]).filter(Boolean).slice(0, 6);
-      list.innerHTML = (rec.length ? '<p class="sh">Недавно смотрели</p>' + rec.map((x) => row(x)).join('') : '') +
-        '<p class="sh">Группы мышц</p>' + groupTags(d) +
-        '<p class="sh">Инструменты</p><div class="tags"><a href="' + root + '/ru/kalkulyator-1pm/">Калькулятор 1ПМ</a></div>';
+      list.innerHTML = (rec.length ? '<p class="sh">' + T.recent + '</p>' + rec.map((x) => row(x)).join('') : '') +
+        '<p class="sh">' + T.groups + '</p>' + groupTags(d) +
+        '<p class="sh">' + T.tools + '</p><div class="tags"><a href="' + base + T.calc + '">' + T.calcName + '</a></div>';
       items = $$('.sr', list); act = -1; return;
     }
     const r = find(d, q);
     list.innerHTML = r.length
       ? '<p class="sh">' + words(r.length) + '</p>' + r.slice(0, 30).map((x) => row(x, q)).join('')
-      : '<div class="snone"><b>Ничего не нашли по «' + esc(q) + '»</b><p>Попробуйте короче: «жим», «присед», «тяга». Или выберите группу мышц:</p>' + groupTags(d) + '</div>';
+      : '<div class="snone"><b>' + T.none(esc(q)) + '</b><p>' + T.noneHint + '</p>' + groupTags(d) + '</div>';
     items = $$('.sr', list); act = r.length ? 0 : -1; paintAct();
   }).catch(() => {
-    list.innerHTML = '<div class="snone"><b>Не удалось загрузить список</b><p>Проверьте интернет. Все упражнения — <a href="' + root + '/ru/uprazhneniya/">в каталоге</a>.</p></div>';
+    list.innerHTML = '<div class="snone"><b>' + T.fail + '</b><p>' + T.failHint(base + T.cat) + '</p></div>';
   });
   const close = (fromHistory) => {
     if (!opened) return;
@@ -225,9 +249,9 @@
     ov.className = 'srch';
     ov.setAttribute('role', 'dialog');
     ov.setAttribute('aria-modal', 'true');
-    ov.setAttribute('aria-label', 'Поиск упражнений');
-    ov.innerHTML = '<div class="spanel"><div class="sbar">' + ICON + '<input type="search" placeholder="Найти упражнение" autocomplete="off" ' +
-      'spellcheck="false" enterkeyhint="go" aria-label="Найти упражнение"><button type="button" class="sx" aria-label="Закрыть поиск">✕</button></div>' +
+    ov.setAttribute('aria-label', T.search);
+    ov.innerHTML = '<div class="spanel"><div class="sbar">' + ICON + '<input type="search" placeholder="' + T.find + '" autocomplete="off" ' +
+      'spellcheck="false" enterkeyhint="go" aria-label="' + T.find + '"><button type="button" class="sx" aria-label="' + T.close + '">✕</button></div>' +
       '<div class="sres"></div></div>';
     document.body.appendChild(ov);
     inp = $('input', ov);
@@ -282,10 +306,10 @@
     const panel = (z, d) => {
       const prim = z.p.map((i) => d.by[i]).filter(Boolean), sec = z.s.map((i) => d.by[i]).filter(Boolean);
       return '<div class="zhead"><div><b>' + esc(z.n) + '</b><small>' + words(prim.length) + '</small></div><a class="more" href="' + z.u +
-        '">Все ' + esc(z.gn) + ' →</a></div><div class="alts list">' + prim.map(card).join('') + '</div>' +
-        (sec.length ? '<p class="also">Также работает:</p><div class="tags' + (sec.length > ALSO ? ' cut' : '') + '">' +
+        '">' + esc(z.gn) + ' →</a></div><div class="alts list">' + prim.map(card).join('') + '</div>' +
+        (sec.length ? '<p class="also">' + T.also + '</p><div class="tags' + (sec.length > ALSO ? ' cut' : '') + '">' +
           sec.map((x) => '<a href="' + x.u + '">' + esc(x.n) + '</a>').join('') +
-          (sec.length > ALSO ? '<button type="button" class="tmore" data-tmore>Ещё ' + (sec.length - ALSO) + '</button>' : '') + '</div>' : '');
+          (sec.length > ALSO ? '<button type="button" class="tmore" data-tmore>' + T.more(sec.length - ALSO) + '</button>' : '') + '</div>' : '');
     };
     const select = (key, fromFigure) => data().then((d) => {
       const z = d.zones.find((q) => q.z === key);
@@ -324,8 +348,8 @@
     const w = $('#cw', calc), r = $('#cr', calc), out = $('[data-rm]', calc), note = $('[data-cnote]', calc);
     const reps = $('[data-reps]'), pct = $('[data-pct]');
     const plate = (v) => Math.floor(v / 2.5 + 0.5) * 2.5;
-    const fmt = (v) => String(Math.round(v * 10) / 10).replace('.', ',');
-    const kg = (v) => fmt(v) + ' кг';
+    const fmt = (v) => { const s = String(Math.round(v * 10) / 10); return en ? s : s.replace('.', ','); };
+    const kg = (v) => fmt(v) + T.kg;
     let shown = parseFloat(out.textContent.replace(',', '.')) || 0, raf = 0;
     const animate = (to) => {
       const from = shown, t0 = performance.now();
@@ -343,10 +367,10 @@
     const compute = (save) => {
       const v = num(w), n = Math.round(num(r));
       let msg = '';
-      if (!(v > 0)) msg = 'Введите вес';
-      else if (v > 500) msg = 'Не больше 500 кг';
-      else if (!(n >= 1)) msg = 'Введите повторения';
-      else if (n > 12) msg = 'Больше 12 повторений формула не считает: слишком неточно';
+      if (!(v > 0)) msg = T.w0;
+      else if (v > 500) msg = T.w500;
+      else if (!(n >= 1)) msg = T.r0;
+      else if (n > 12) msg = T.r12;
       note.textContent = msg;
       calc.classList.toggle('bad', !!msg);
       if (msg) return;
@@ -411,8 +435,8 @@
   document.addEventListener('click', (ev) => {
     if (!(ev.target.closest && ev.target.closest('[data-copy]'))) return;
     const url = location.href.split('#')[0];
-    const done = () => toast('Ссылка скопирована');
-    const fail = () => toast(copyText(url) ? 'Ссылка скопирована' : 'Не удалось скопировать: ' + esc(url));
+    const done = () => toast(T.copied);
+    const fail = () => toast(copyText(url) ? T.copied : T.nocopy + esc(url));
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fail);
     else fail();
   });

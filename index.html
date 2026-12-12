@@ -3,43 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gym Plan</title>
-<meta name="description" content="Gym Plan — gym training programs for your goal. Privacy policy, terms and data deletion.">
-<link rel="stylesheet" href="style.css">
+<title>Gym Plan — workout plan and exercise technique</title>
+<meta name="description" content="Gym Plan: a workout plan app for Android and an exercise technique guide in English and Russian.">
+<link rel="alternate" hreflang="en" href="https://bahon5050-tech.github.io/gymplan/en/">
+<link rel="alternate" hreflang="ru" href="https://bahon5050-tech.github.io/gymplan/ru/">
+<link rel="alternate" hreflang="x-default" href="https://bahon5050-tech.github.io/gymplan/">
+<meta name="theme-color" content="#0B0D14">
+<link rel="icon" href="/gymplan/assets/icon-96.webp">
+<script>(function(){var l;try{l=localStorage.getItem('gp.lang')}catch(e){}if(l!=='ru'&&l!=='en'){var c=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().split('-')[0];l=['ru','kk','uk','be','uz','ky'].indexOf(c)>=0?'ru':'en'}location.replace('/gymplan/'+l+'/'+location.search+location.hash)})()</script>
 <style>
-.guide { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 6px;
-  padding: 17px 20px; border-radius: 16px; background: linear-gradient(135deg, #ff8a3d, #e5500e);
-  color: #fff; font-weight: 800; font-size: 17px; line-height: 1.3; text-decoration: none;
-  box-shadow: 0 10px 26px rgba(229, 80, 14, .28); }
-.guide:hover { filter: brightness(1.06); }
-.guide:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
-.guide b { font-size: 22px; line-height: 1; }
-@media (max-width: 360px) { .guide { font-size: 15.5px; padding: 16px 16px; } }
+html,body{margin:0;min-height:100%;background:#0B0D14;color:#fff}
+body{display:grid;place-items:center;min-height:100vh;font:600 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(60% 45% at 70% 20%,rgba(255,106,31,.28),transparent 70%),linear-gradient(180deg,#171A26,#0B0D14 55%,#3A1D10)}
+main{width:min(420px,100% - 32px);padding:32px 0;text-align:center}
+img{width:84px;height:84px;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+h1{margin:18px 0 6px;font:900 26px/1.1 system-ui,sans-serif;letter-spacing:.12em}
+p{margin:0 0 22px;color:#C9CCD6}
+.go{display:flex;align-items:center;justify-content:space-between;margin:12px 0;padding:17px 20px;border-radius:18px;
+background:linear-gradient(135deg,#FF8A3D,#E5500E);color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 12px 28px -10px rgba(255,106,31,.8)}
+.go.alt{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+nav{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:14px}
+nav a{color:#C9CCD6}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-  <a class="brand" href="./" aria-current="page">Gym Plan</a>
-  <a href="privacy.html">Privacy</a>
-  <a href="terms.html">Terms</a>
-  <a href="delete.html">Delete data</a>
-</header>
-
-<h1>Gym Plan</h1>
-<p>A gym training app for Android. Answer a short quiz and get a program for your goal, with working weights, a rest timer, progress tracking and a strength rating.</p>
-<p lang="ru">Приложение для тренировок в зале на Android. Ответьте на короткую анкету — и получите программу под свою цель: рабочие веса, таймер отдыха, прогресс и рейтинг силы.</p>
-
-<a class="guide" href="ru/" lang="ru">Справочник упражнений <b aria-hidden="true">→</b></a>
-
-<ul class="links">
-  <li><a href="privacy.html">Privacy Policy<small>Политика конфиденциальности</small></a></li>
-  <li><a href="terms.html">Terms of Use<small>Условия использования</small></a></li>
-  <li><a href="delete.html">Delete your data<small>Как удалить данные</small></a></li>
-  <li><a href="mailto:bakytzhank90@gmail.com">Contact: bakytzhank90@gmail.com<small>Связаться с нами</small></a></li>
-</ul>
-
-<footer>© 2026 KB Fitness Apps · Kazakhstan</footer>
-</div>
+<main>
+ <img src="/gymplan/assets/icon-180.png" alt="">
+ <h1>GYM PLAN</h1>
+ <p>Workout plan and exercise technique<br><span lang="ru">План тренировок и техника упражнений</span></p>
+ <a class="go" href="/gymplan/en/" hreflang="en" data-lang="en">English <b aria-hidden="true">→</b></a>
+ <a class="go alt" href="/gymplan/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский <b aria-hidden="true">→</b></a>
+ <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete.html">Delete data</a><a href="mailto:bakytzhank90@gmail.com">Contact</a></nav>
+</main>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang]');if(a)try{localStorage.setItem('gp.lang',a.getAttribute('data-lang'))}catch(_){}});</script>
 </body>
 </html>
