@@ -433,7 +433,6 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
 .phgrid>*{min-width:0}
 .phtext{grid-area:t}
 .phtext .atitle{font-size:clamp(40px,12.4vw,80px);margin:0 0 16px}
-.pkick{margin:6px 0 12px;font:800 11.5px/1.3 M,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FF8A3D}
 .plead{max-width:620px;margin:0 0 22px;font-size:18px;line-height:1.6;color:#C9CCD6}
 .phside{grid-area:s;margin-top:8px}
 .phfoot{grid-area:f;margin-top:18px}
@@ -517,21 +516,10 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
 .acover.ph img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:26px;-webkit-mask-image:none;mask-image:none;background:#171A26;box-shadow:0 34px 70px -34px rgba(255,106,31,.6),0 0 0 1px rgba(255,255,255,.09)}
 .acover.ph figcaption,.phcap{display:block;margin:9px 2px 0;font:500 12px/1.4 system-ui,sans-serif;color:rgba(255,255,255,.5);text-align:right}
 .acover.ph figcaption a,.phcap a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.28);text-underline-offset:2px}
-.xhero.ph{background:#0B0D14}
-.xhero.ph>.w2{position:relative;z-index:1}
-.phbg{position:absolute;left:0;right:0;top:0;height:min(100%,620px);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
-.phbg img{width:100%;height:100%;object-fit:cover;opacity:.46;filter:saturate(.85)}
-.phbg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 20% 40%,rgba(255,106,31,.22),transparent 70%),linear-gradient(180deg,rgba(11,13,20,.55),rgba(11,13,20,.42) 40%,rgba(11,13,20,.7))}
-.xhero.ph .plead{text-shadow:0 1px 14px rgba(11,13,20,.85)}
-.phcap{margin:-18px 0 0;padding-bottom:14px}
 @media(min-width:880px){
  .acover.ph{position:relative;right:auto;bottom:auto;flex:none;width:min(500px,40vw);margin:34px 0 56px auto}
  .acover.ph figcaption{position:static;right:auto;bottom:auto}
  .ahero.ph .ahtext{padding:4px 0 60px}
- .phbg{height:100%;-webkit-mask-image:none;mask-image:none}
- .phbg img{opacity:.62}
- .phbg::after{background:radial-gradient(60% 70% at 18% 45%,rgba(255,106,31,.2),transparent 70%),linear-gradient(90deg,rgba(11,13,20,.94) 0%,rgba(11,13,20,.72) 42%,rgba(11,13,20,.3) 100%),linear-gradient(180deg,transparent 60%,rgba(11,13,20,.55))}
- .phcap{position:absolute;right:28px;bottom:12px;margin:0;padding:0}
 }
 .apage .phl{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #E7E9EE}
 .apage .phl li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid #E7E9EE;font-size:15px;line-height:1.45}
@@ -640,8 +628,8 @@ html:not(.js) .xfilt{display:none}
 @media(max-width:719px){.xfoot .fgrid{grid-template-rows:auto auto 1fr}.xfoot nav:nth-of-type(2){grid-column:2;grid-row:2/4}.xfoot nav:nth-of-type(3){grid-column:1;grid-row:3}}
 .xcat .emptybox button{margin-top:16px}
 /* home: the first screen. Orange field, black gym plate, real app screens in phones */
-.home .mnav{background:#000}
-.home .mnav a:hover{border-bottom-color:#FF6A1F}
+.mnav{background:#000}
+.mnav a[aria-current],.mnav a:hover{border-bottom-color:#FF6A1F}
 .hhero{position:relative;overflow:hidden;color:#160A03;background:radial-gradient(90% 46% at 50% 64%,#FF8436,transparent 75%),linear-gradient(180deg,#F25A13,#EC520D)}
 .hhgrid{padding-top:22px;padding-bottom:26px}
 .hhgrid>*{min-width:0}
@@ -696,6 +684,59 @@ html:not(.js) .xfilt{display:none}
  .phn[data-p=l]{transform:translateX(-72%) scale(.84) rotate(-8deg)}.phn[data-p=r]{transform:translateX(72%) scale(.84) rotate(8deg)}
  .stabs button{padding:0 14px;font-size:17px}.scaps{max-width:none;min-height:28px}
 }
+/* the same look on top of every other page */
+.oh{color:#160A03;background:radial-gradient(80% 60% at 70% 62%,#FF8436,transparent 75%),linear-gradient(180deg,#F25A13,#EC520D)}
+.oh::after{display:none}
+.oh .w2{position:relative;z-index:1}
+.oh .atitle{color:#fff;text-shadow:none}
+.oh .atitle em{color:#160A03}
+.oh .acrumbs,.oh .acrumbs a{color:#160A03}
+.oh .acrumbs a{text-decoration-color:rgba(22,10,3,.45)}
+.oh .acrumbs i{color:rgba(22,10,3,.55)}
+.oh .plead{color:#160A03;font-weight:500;line-height:1.5}
+.oh .chip,.oh .chip.hot{background:rgba(22,10,3,.13);border-color:transparent;color:#160A03;font-weight:600}
+.oh .chip.hot{background:#0B0D14;color:#fff}
+.oh .xstats>*{padding:12px 4px 11px;border-radius:18px;border:0;background:rgba(22,10,3,.13)}
+.oh .xstats b{text-shadow:none}
+.oh .xstats small{font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none;color:#160A03}
+.oh .fav{background:#0B0D14;border-color:#0B0D14}
+.oh .fav[aria-pressed=true]{background:#fff;border-color:#fff;color:#160A03}
+.oh .fav[aria-pressed=true] svg{color:#E5500E}
+.oh .btn{background:#0B0D14;box-shadow:0 16px 30px -14px rgba(40,10,0,.75)}
+.oh .btn2{background:none;border:2px solid #160A03;color:#160A03}
+.oh .ameta2,.oh .ameta2 .by,.oh .ameta2 svg{color:#160A03}
+.oh .ameta2{font-size:14px;letter-spacing:0;text-transform:none}
+.oh :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.oh .bigdisc{left:50%;top:50%;width:var(--d);margin-left:calc(var(--d)/-2)}
+.onplate{position:relative;--d:min(104vw,520px);margin:calc(12.5vw + 8px) 0}
+.onplate .stage{margin:0 auto;border:0;box-shadow:0 0 0 1.5px #3B3F4C,0 30px 46px -20px rgba(40,8,0,.75)}
+.onplate .stage:not(.map){max-width:min(78vw,360px)}
+.xstage.onplate{box-shadow:none;border-radius:0}
+.phside .onplate:has(.calc){margin:34px 0}
+.onplate .calc{position:relative;margin:0;background:#12141C;border-color:#2B2F3C;box-shadow:0 30px 46px -20px rgba(40,8,0,.75);-webkit-backdrop-filter:none;backdrop-filter:none}
+.oh .acover.onplate{align-self:stretch;width:auto;margin:62px 0 34px}
+.oh .acover.onplate img{position:relative;box-shadow:0 30px 46px -20px rgba(40,8,0,.75)}
+.oh .acover figcaption{position:relative;color:#fff;text-align:right}
+.oh .acover figcaption a{text-decoration-color:rgba(255,255,255,.5)}
+.fans .phside{display:none}
+.edge{position:absolute;right:-90px;top:50%;width:0;--d:330px;display:none}
+@media(min-width:500px) and (max-width:879px){.onplate{margin:92px 0}.oh .acover.onplate{margin:50px 0 40px}}
+@media(min-width:880px){
+ .onplate,.phside .onplate:has(.calc){--d:540px;margin:40px 0}
+ .onplate .stage:not(.map){max-width:400px}
+ .onplate .stage.map{max-width:440px}
+ .onplate .calc{max-width:420px;margin:0 auto}
+ .oh .acover.onplate{width:min(410px,33vw);margin:44px 30px 64px auto;--d:min(480px,38vw)}
+ .fans .phside{display:block}
+ .edge{display:block;right:150px;--d:460px}
+ .fan{position:relative;height:350px;--d:380px}
+ .fan>img{position:absolute;left:50%;top:50%;width:210px;height:210px;margin:-105px 0 0 -105px;object-fit:cover;border-radius:28px;box-shadow:0 0 0 1.5px #3B3F4C,0 26px 40px -18px rgba(40,8,0,.8)}
+ .fan>img:nth-of-type(1){transform:translateX(-70%) scale(.84) rotate(-8deg)}
+ .fan>img:nth-of-type(2){transform:translateX(70%) scale(.84) rotate(8deg)}
+ .fans .phgrid.two{padding-top:14px;padding-bottom:34px}
+}
+@media(max-width:359px){.oh .xstats>*{padding-left:2px;padding-right:2px}.oh .xstats small{font-size:12.5px}}
+@media(min-width:880px){.phgrid:not(.two) .plead{max-width:min(620px,50vw)}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gym Plan", "item": "https://bahon5050-tech.github.io/gymplan/ru/"}, {"@type": "ListItem", "position": 2, "name": "Упражнения", "item": "https://bahon5050-tech.github.io/gymplan/ru/uprazhneniya/"}, {"@type": "ListItem", "position": 3, "name": "Ноги", "item": "https://bahon5050-tech.github.io/gymplan/ru/uprazhneniya/nogi/"}, {"@type": "ListItem", "position": 4, "name": "Жим ногами", "item": "https://bahon5050-tech.github.io/gymplan/ru/uprazhneniya/zhim-nogami/"}]}, {"@type": "WebPage", "name": "Жим ногами: техника, какие мышцы работают, ошибки", "description": "Жим ногами: как делать — 7 шагов с анимацией, какие мышцы работают, 4 частые ошибки и как их исправить.", "inLanguage": "ru", "url": "https://bahon5050-tech.github.io/gymplan/ru/uprazhneniya/zhim-nogami/", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://bahon5050-tech.github.io/gymplan/ru/uprazhneniya/zhim-nogami/zhim-nogami.webp"}}]}</script>
 </head>
@@ -710,13 +751,13 @@ html:not(.js) .xfilt{display:none}
  </div>
  <nav class="mnav" aria-label="Разделы"><div class="w2"><a href="/gymplan/ru/uprazhneniya/" aria-current="page">Упражнения</a><a href="/gymplan/ru/stati/">Статьи</a><a href="/gymplan/ru/#myshtsy">Карта мышц</a><a href="/gymplan/ru/kalkulyator-1pm/">Калькулятор 1ПМ</a><a href="/gymplan/ru/izbrannoe/">Избранное</a><a class="mapp" href="https://play.google.com/store/apps/details?id=com.kbfitness.gymplan&utm_source=site&utm_medium=exercise&utm_campaign=leg_press"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13Zm-7 15h16v2H4z"/></svg>Приложение</a></div></nav>
 </header>
-<header class="xhero">
+<header class="xhero oh">
  <div class="w2">
   <p class="acrumbs"><a href="/gymplan/ru/">Главная</a><i>/</i><a href="/gymplan/ru/uprazhneniya/">Упражнения</a><i>/</i><a href="/gymplan/ru/uprazhneniya/nogi/">Ноги</a></p>
   <div class="xhgrid">
    <h1 class="atitle">Жим ногами</h1>
    <div class="chips"><span class="chip hot">Тренажёр</span><span class="chip">Ноги</span><span class="chip">Базовое</span></div>
-   <div class="stage xstage rv in"><span class="badge">Техника · анимация</span><img src="/gymplan/ru/uprazhneniya/zhim-nogami/zhim-nogami.webp" width="480" height="480" fetchpriority="high" alt="Жим ногами — анимация техники выполнения"></div>
+   <div class="xstage onplate rv in"><svg class="bigdisc" viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="plg" cx=".36" cy=".26" r=".95"><stop stop-color="#343846"/><stop offset=".5" stop-color="#12141B"/><stop offset="1" stop-color="#050609"/></radialGradient></defs><circle cx="200" cy="200" r="199" fill="url(#plg)"/><g fill="none"><circle cx="200" cy="200" r="195" stroke="#4A4F60" stroke-width="1.5"/><circle cx="200" cy="200" r="160" stroke="#000" stroke-width="5"/><circle cx="200" cy="200" r="157" stroke="#3A3E4C" stroke-width="1.2"/></g><g fill="none" stroke="#FF6A1F" stroke-width="7" stroke-linecap="round"><path d="M200 21a179 179 0 0 1 62 11" transform="rotate(-10 200 200)"/><path d="M200 21a179 179 0 0 1 62 11" transform="rotate(50 200 200)"/><path d="M200 21a179 179 0 0 1 62 11" transform="rotate(110 200 200)"/><path d="M200 21a179 179 0 0 1 62 11" transform="rotate(170 200 200)"/><path d="M200 21a179 179 0 0 1 62 11" transform="rotate(230 200 200)"/><path d="M200 21a179 179 0 0 1 62 11" transform="rotate(290 200 200)"/></g></svg><div class="stage"><span class="badge">Техника · анимация</span><img src="/gymplan/ru/uprazhneniya/zhim-nogami/zhim-nogami.webp" width="480" height="480" fetchpriority="high" alt="Жим ногами — анимация техники выполнения"></div></div>
    <div class="xacts">
     <div class="xstats"><a href="#tekhnika"><b data-n="7">7</b><small>шагов</small></a><a href="#oshibki"><b data-n="4">4</b><small>ошибки</small></a><a href="#myshtsy"><b data-n="2">2</b><small>мышцы</small></a></div>
     <button class="fav" type="button" data-fav="leg_press" aria-pressed="false"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2-4.6-4.4 6.3-.9Z"/></svg><span>В избранное</span></button>
