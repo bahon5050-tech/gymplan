@@ -116,7 +116,7 @@ html.lock{overflow:hidden}
 .spanel{display:flex;flex-direction:column;max-width:660px;height:100%;margin:0 auto;background:radial-gradient(80% 40% at 70% 0%,rgba(255,106,31,.22),transparent 70%),linear-gradient(180deg,#171A26,#0B0D14 70%)}
 @media(min-width:700px){.spanel{height:auto;max-height:80vh;margin-top:9vh;border-radius:28px;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 90px -30px rgba(255,106,31,.55);overflow:hidden}}
 .sbar{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--line)}
-.sbar svg{flex:none;width:22px;height:22px;color:var(--acc2)}
+.sbar svg{flex:none;fill:currentColor;width:22px;height:22px;color:var(--acc2)}
 .sbar input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:18px/1.3 system-ui,-apple-system,Roboto,sans-serif;padding:9px 0}
 .sbar input::placeholder{color:#7D8294}
 .sbar input::-webkit-search-cancel-button{-webkit-appearance:none}
@@ -210,6 +210,8 @@ html:not(.js) .fav{display:none}
 .tbl td:first-child{color:#C9CCD6}
 .lic p{margin:0 0 12px;color:#C9CCD6;overflow-wrap:anywhere}
 .lic pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#B7BBC8;background:#0F121B;border:1px solid var(--line);border-radius:18px;padding:14px}
+.sr img.wide{width:76px;object-fit:cover}
+.srest{display:block;width:100%;margin:4px 0 0;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--glass);color:#fff;font:700 14.5px/1.2 system-ui,sans-serif;cursor:pointer}
 @font-face{font-family:O;src:url(/gymplan/assets/fonts/oswald700.woff2) format('woff2');font-weight:700;font-display:swap}
 body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif}
 .w2{max-width:1200px;margin:0 auto;padding:0 16px}
@@ -424,7 +426,7 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
 .xtags a{padding:9px 15px;border-radius:999px;border:1px solid #DDE0E6;background:#fff;color:#23262E;font-size:15px;line-height:1.3;transition:border-color .2s,color .2s}
 .xtags a:hover{border-color:#FF8A3D;color:#C2410C}
 .xtags a[aria-current]{background:linear-gradient(135deg,#FF8A3D,#E5500E);border-color:transparent;color:#fff;font-weight:600}
-@media(min-width:1040px){.xgrid{grid-template-columns:minmax(0,1fr) 320px;column-gap:64px;padding-top:46px}.xgrid>*{grid-column:1}.xgrid>.appc{grid-column:2;grid-row:1/span 40;align-self:start;position:sticky;top:22px;margin:0}}
+@media(min-width:1040px){.xnav~.xgrid>.appc{top:82px}.xgrid{grid-template-columns:minmax(0,1fr) 320px;column-gap:64px;padding-top:46px}.xgrid>*{grid-column:1}.xgrid>.appc{grid-column:2;grid-row:1/span 40;align-self:start;position:sticky;top:22px;margin:0}}
 /* page hero of the other pages */
 .phgrid{display:grid;grid-template-areas:"t" "s" "f";padding:14px 0 32px}
 .phgrid>*{min-width:0}
@@ -545,6 +547,42 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
  .phgrid.two .phtext .atitle.fit,.xhgrid .atitle.fit{font-size:min(clamp(56px,6vw,84px),calc((min(100vw - 16px,1200px) - 572px)/var(--fw)))}
  .phgrid:not(.two) .phtext .atitle.fit{font-size:min(clamp(56px,6vw,84px),calc(min(860px,min(100vw - 16px,1200px) - 56px)/var(--fw)))}
 }
+/* jump buttons of an exercise page: stay on top while its sections scroll */
+.xnav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #E7E9EE;box-shadow:0 14px 24px -22px rgba(11,13,20,.6)}
+.xnav .w2{display:flex;gap:6px;padding-top:7px;padding-bottom:7px}
+.xnav a{flex:1 1 auto;display:grid;place-items:center;min-height:46px;padding:0 8px;border-radius:14px;color:#3F4451;font:700 15.5px/1 O,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;transition:background .2s,color .2s}
+.xnav a:hover{color:#C2410C}
+.xnav a[aria-current]{background:#16181E;color:#fff}
+.xnav~.xgrid .xsec[id]{scroll-margin-top:80px}
+@media(min-width:880px){.xnav a{flex:none;padding:0 20px}}
+.xstats a{display:block;padding:14px 6px 12px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);text-align:center;transition:border-color .2s,background .2s}
+.xstats a:hover,.xstats a:active{border-color:rgba(255,138,61,.6);background:rgba(255,106,31,.14)}
+/* phones: a one-row header, and the menu at the bottom, under the thumb */
+.tabs,.mcalc{display:none}
+@media(max-width:879px){
+ .promo,.mnav,.msearch,.macts .ib.mfav{display:none}
+ .mrow{flex-wrap:nowrap;gap:8px;padding-top:9px;padding-bottom:9px}
+ .mast{border-bottom:1px solid rgba(255,255,255,.08)}
+ .macts{gap:7px}
+ .mast .brand{flex-wrap:nowrap;gap:9px;overflow:visible}
+ .mast .brand img{flex:none}
+ .macts .ib,.macts .lang{display:grid;height:44px;min-width:42px}
+ .mast .get{display:grid;place-items:center;height:44px;padding:0 13px;letter-spacing:.05em}
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:flex-end;padding:0 4px env(safe-area-inset-bottom);background:rgba(11,13,20,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -16px 34px -20px rgba(0,0,0,.7)}
+ .tabs a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:62px;color:#A9AEBD;font:600 11.5px/1 system-ui,-apple-system,Roboto,sans-serif;text-align:center;-webkit-tap-highlight-color:transparent;transition:color .2s}
+ .tabs i{position:relative;display:grid;place-items:center;height:24px;font-style:normal}
+ .tabs svg{width:23px;height:23px}
+ .tabs a[aria-current]{color:#FF8A3D}
+ .tabs a:active i{transform:scale(.9)}
+ .tabs .tsearch{color:#fff}
+ .tabs .tsearch i{width:50px;height:50px;margin-top:-26px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#FF8A3D,#E5500E);box-shadow:0 0 0 5px #0B0D14,0 10px 24px -4px rgba(255,106,31,.8)}
+ .tabs i b{position:absolute;top:-6px;left:13px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#E5500E;color:#fff;font:800 10.5px/18px system-ui,sans-serif;text-align:center}
+ .xfoot{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media(max-width:359px){.tabs a{font-size:10.5px}.xnav .w2{gap:2px;padding-left:8px;padding-right:8px}.xnav a{font-size:14.5px;padding:0 6px}}
+.xsec:focus{outline:none}
+@media(max-width:399px){.mast .brand span{display:block;width:min-content;white-space:normal;font-size:13px;line-height:1.1;letter-spacing:.06em}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MobileApplication", "name": "Gym Plan", "operatingSystem": "Android", "applicationCategory": "HealthApplication", "inLanguage": ["ru", "en"], "url": "https://play.google.com/store/apps/details?id=com.kbfitness.gymplan", "description": "Gym Plan — приложение для Android: программа тренировок под вашу цель, рабочие веса, дневник подходов, таймер отдыха и техника упражнений с анимацией.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "WebPage", "name": "План тренировок в зале и техника упражнений", "description": "Gym Plan — приложение для Android: программа тренировок под вашу цель, рабочие веса, дневник подходов, таймер отдыха и техника упражнений с анимацией.", "inLanguage": "ru", "url": "https://bahon5050-tech.github.io/gymplan/ru/"}]}</script>
 </head>
@@ -554,8 +592,8 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
 <header class="mast">
  <div class="w2 mrow">
   <a class="brand" href="/gymplan/ru/"><img src="/gymplan/assets/icon-96.webp" alt="" width="36" height="36"><span>GYM PLAN</span></a>
-  <a class="msearch" href="/gymplan/ru/uprazhneniya/" data-search><span>Найти упражнение</span><kbd>/</kbd><i><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.8 4.8-1.5 1.5-4.8-4.8A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg></i></a>
-  <div class="macts"><a class="lang" href="/gymplan/en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a><a class="ib" href="/gymplan/ru/izbrannoe/" data-favlink aria-label="Избранное"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2-4.6-4.4 6.3-.9Z"/></svg><b data-favn hidden></b></a><a class="get" href="https://play.google.com/store/apps/details?id=com.kbfitness.gymplan&utm_source=site&utm_medium=home&utm_campaign=hero">Скачать</a></div>
+  <a class="msearch" href="/gymplan/ru/uprazhneniya/" data-search><span>Упражнение или статья</span><kbd>/</kbd><i><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.8 4.8-1.5 1.5-4.8-4.8A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg></i></a>
+  <div class="macts"><a class="ib mcalc" href="/gymplan/ru/kalkulyator-1pm/" aria-label="Калькулятор 1ПМ"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 3v4h10V5ZM7 12v2h2v-2Zm4 0v2h2v-2Zm4 0v6h2v-6ZM7 16v2h2v-2Zm4 0v2h2v-2Z"/></svg></a><a class="lang" href="/gymplan/en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a><a class="ib mfav" href="/gymplan/ru/izbrannoe/" data-favlink aria-label="Избранное"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2-4.6-4.4 6.3-.9Z"/></svg><b data-favn hidden></b></a><a class="get" href="https://play.google.com/store/apps/details?id=com.kbfitness.gymplan&utm_source=site&utm_medium=home&utm_campaign=hero">Скачать</a></div>
  </div>
  <nav class="mnav" aria-label="Разделы"><div class="w2"><a href="/gymplan/ru/uprazhneniya/">Упражнения</a><a href="/gymplan/ru/stati/">Статьи</a><a href="/gymplan/ru/#myshtsy">Карта мышц</a><a href="/gymplan/ru/kalkulyator-1pm/">Калькулятор 1ПМ</a><a href="/gymplan/ru/izbrannoe/">Избранное</a><a class="mapp" href="https://play.google.com/store/apps/details?id=com.kbfitness.gymplan&utm_source=site&utm_medium=home&utm_campaign=hero"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13Zm-7 15h16v2H4z"/></svg>Приложение</a></div></nav>
 </header>
@@ -625,6 +663,7 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
   <p>© 2026 KB Fitness Apps. Анимации упражнений и тексты — наши. Контуры карты мышц — react-native-body-highlighter (MIT), шрифты — Montserrat и Oswald (OFL), <a href="/gymplan/ru/licenzii/">подробнее</a>.</p>
  </div></div>
 </footer>
+<nav class="tabs" aria-label="Быстрое меню"><a href="/gymplan/ru/uprazhneniya/"><i><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 10h2V7h3v10H4v-3H2Zm18 0h2v4h-2v3h-3V7h3ZM8 11h8v2H8Z"/></svg></i><span>Упражнения</span></a><a href="/gymplan/ru/#myshtsy"><i><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm-6 3h12l-1 2h-3l-.5 6 1.5 7h-2l-1.5-6-1.5 6H8l1.5-7L9 9H6Z"/></svg></i><span>Мышцы</span></a><a href="/gymplan/ru/uprazhneniya/" class="tsearch" data-search><i><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.8 4.8-1.5 1.5-4.8-4.8A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg></i><span>Поиск</span></a><a href="/gymplan/ru/stati/"><i><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.2c3-1.4 6.3-1.2 9 .7V20c-2.7-1.9-6-2.1-9-.7Zm20 0c-3-1.4-6.3-1.2-9 .7V20c2.7-1.9 6-2.1 9-.7Z"/></svg></i><span>Статьи</span></a><a href="/gymplan/ru/izbrannoe/" data-favlink><i><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2-4.6-4.4 6.3-.9Z"/></svg><b data-favn hidden></b></i><span>Избранное</span></a></nav>
 <script>(function () {
   var els = document.querySelectorAll('.rv');
   var show = function (el) { el.classList.add('in'); };
@@ -683,6 +722,6 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
   });
 })();
 </script>
-<script src="/gymplan/assets/app.js?v=0e56c476" defer></script>
+<script src="/gymplan/assets/app.js?v=9a9709b9" defer></script>
 </body>
 </html>

@@ -12,7 +12,8 @@
     recent: 'Recently viewed', groups: 'Muscle groups', tools: 'Tools',
     none: (q) => 'Nothing found for “' + q + '”', noneHint: 'Try something shorter: “press”, “squat”, “row”. Or choose a muscle group:',
     fail: 'Could not load the list', failHint: (u) => 'Check your connection. All exercises are <a href="' + u + '">in the catalog</a>.',
-    search: 'Exercise search', find: 'Find an exercise', close: 'Close search', also: 'Also works in:', more: (k) => k + ' more',
+    arts: 'Articles', min: (n) => n + ' min read', rest: (n) => 'Show ' + n + ' more',
+    search: 'Search', find: 'Exercise or article', close: 'Close search', also: 'Also works in:', more: (k) => k + ' more',
     kg: ' kg', w0: 'Enter a weight', w500: 'No more than 500 kg', r0: 'Enter the reps', r12: 'The formula does not work above 12 reps: too inaccurate',
     copied: 'Link copied', nocopy: 'Could not copy: ',
   } : {
@@ -21,7 +22,8 @@
     recent: 'Недавно смотрели', groups: 'Группы мышц', tools: 'Инструменты',
     none: (q) => 'Ничего не нашли по «' + q + '»', noneHint: 'Попробуйте короче: «жим», «присед», «тяга». Или выберите группу мышц:',
     fail: 'Не удалось загрузить список', failHint: (u) => 'Проверьте интернет. Все упражнения — <a href="' + u + '">в каталоге</a>.',
-    search: 'Поиск упражнений', find: 'Найти упражнение', close: 'Закрыть поиск', also: 'Также работает:', more: (k) => 'Ещё ' + k,
+    arts: 'Статьи', min: (n) => n + ' мин чтения', rest: (n) => 'Показать ещё ' + n,
+    search: 'Поиск', find: 'Упражнение или статья', close: 'Закрыть поиск', also: 'Также работает:', more: (k) => 'Ещё ' + k,
     kg: ' кг', w0: 'Введите вес', w500: 'Не больше 500 кг', r0: 'Введите повторения', r12: 'Больше 12 повторений формула не считает: слишком неточно',
     copied: 'Ссылка скопирована', nocopy: 'Не удалось скопировать: ',
   };
@@ -194,10 +196,35 @@
     return prep(d).map((it) => [score(it, ws, fuzzy), it.x]).filter((r) => r[0] > 0)
       .sort((a, b) => b[0] - a[0] || a[1].n.length - b[1].n.length).map((r) => r[1]);
   };
-  const find = (d, q) => {
+  // Articles: every word of the query must be in the title, the key words or the headings.
+  // Endings differ («белок», «белка»), so long words are compared without the last two letters.
+  const STOP = en ? ['how', 'to', 'the', 'a', 'in', 'of', 'do', 'is', 'and', 'for', 'i', 'my', 'much', 'many']
+    : ['как', 'в', 'на', 'и', 'до', 'за', 'по', 'с', 'для', 'что', 'ли', 'мне', 'после', 'сколько', 'нужно'];
+  const same = (w, t) => t.startsWith(w) || (w.length > 5 && t.startsWith(w.slice(0, -2)));
+  const findArts = (d, q) => {
+    const go = (str) => {
+      const all = norm(str).split(' ').filter(Boolean), ws = all.filter((w) => STOP.indexOf(w) < 0);
+      if (!ws.length || ws.join('').length < 3) return [];
+      return (d.arts || []).map((a, i) => {
+        const f = [[a.n, 6], [a.k, 5], [a.h, 2]].map(([v, k]) => [norm(v).split(' '), k]);
+        let sum = 0;
+        for (const w of ws) {
+          const v = Math.max(...f.map(([ts, k]) => (ts.some((t) => same(w, t)) ? k : 0)));
+          if (!v) return [0, i, a];
+          sum += v;
+        }
+        return [sum, i, a];
+      }).filter((r) => r[0] > 0).sort((x, y) => y[0] - x[0] || x[1] - y[1]).map((r) => r[2]);
+    };
+    const r = go(q);
+    return r.length || !/[a-z]/i.test(q) ? r : go(swap(q));
+  };
+  // strict: no guessing of typos (when an article already answers the query: «белок» is not «в блоке»).
+  const find = (d, q, strict) => {
     const latin = /[a-z]/i.test(q);
     let r = run(d, q, false);
     if (latin) { const r2 = run(d, swap(q), false); if (r2.length > r.length) r = r2; }
+    if (strict) return r;
     if (!r.length) r = run(d, q, true);
     if (!r.length && latin) r = run(d, swap(q), true);
     return r;
@@ -214,25 +241,38 @@
   let ov = null, inp, list, items = [], act = -1, opened = false, pushed = false;
   const row = (x, q) => '<a class="sr" href="' + x.u + '"><img src="' + x.m + '" width="56" height="56" alt=""><span><b>' +
     (q ? mark(x.n, q) : esc(x.n)) + '</b><small>' + esc(x.g) + (x.q.length ? ' · ' + esc(x.q.join(', ')) : '') + '</small></span></a>';
+  const artRow = (a, q) => '<a class="sr" href="' + a.u + '"><img class="wide" src="' + a.m + '" width="76" height="56" loading="lazy" alt=""><span><b>' +
+    (q ? mark(a.n, q) : esc(a.n)) + '</b><small>' + T.min(a.t) + '</small></span></a>';
+  const artList = (as, q) => (as.length ? '<p class="sh">' + T.arts + '</p>' + as.map((a) => artRow(a, q)).join('') : '');
   const groupTags = (d) => '<div class="tags">' + d.groups.map((g) => '<a href="' + g.u + '">' + esc(g.n) + '</a>').join('') + '</div>';
   const paintAct = () => {
     items.forEach((a, i) => a.classList.toggle('on', i === act));
     if (items[act]) items[act].scrollIntoView({ block: 'nearest' });
   };
+  const CALC_Q = en ? /^(1 ?rm|calc|one rep|max)/ : /^(1 ?пм|1 ?rm|кальк|максим|разов)/;
+  const visible = () => $$('.sr', list).filter((a) => !a.closest('[hidden]'));
   const render = () => data().then((d) => {
     const q = inp.value.trim();
     if (!q) {
       const rec = get(REC).map((i) => d.by[i]).filter(Boolean).slice(0, 6);
       list.innerHTML = (rec.length ? '<p class="sh">' + T.recent + '</p>' + rec.map((x) => row(x)).join('') : '') +
         '<p class="sh">' + T.groups + '</p>' + groupTags(d) +
-        '<p class="sh">' + T.tools + '</p><div class="tags"><a href="' + base + T.calc + '">' + T.calcName + '</a></div>';
+        '<p class="sh">' + T.tools + '</p><div class="tags"><a href="' + base + T.calc + '">' + T.calcName + '</a></div>' +
+        artList((d.arts || []).slice(0, 3));
       items = $$('.sr', list); act = -1; return;
     }
-    const r = find(d, q);
-    list.innerHTML = r.length
-      ? '<p class="sh">' + words(r.length) + '</p>' + r.slice(0, 30).map((x) => row(x, q)).join('')
-      : '<div class="snone"><b>' + T.none(esc(q)) + '</b><p>' + T.noneHint + '</p>' + groupTags(d) + '</div>';
-    items = $$('.sr', list); act = r.length ? 0 : -1; paintAct();
+    const as = findArts(d, q), r = find(d, q, as.length > 0);
+    // Articles stay in sight: they go after the first exercises, not after all of them.
+    // The calculator is a page too: «1пм», «калькулятор».
+    const calc = CALC_Q.test(norm(q));
+    const cut = as.length && r.length > 7 ? 5 : 30, rest = r.slice(cut, 30);
+    list.innerHTML = r.length || as.length || calc
+      ? (calc ? '<p class="sh">' + T.tools + '</p><div class="tags"><a href="' + base + T.calc + '">' + T.calcName + '</a></div>' : '') +
+        (r.length ? '<p class="sh">' + words(r.length) + '</p>' + r.slice(0, cut).map((x) => row(x, q)).join('') : '') +
+        (rest.length ? '<div class="more-ex" hidden>' + rest.map((x) => row(x, q)).join('') + '</div><button type="button" class="srest">' + T.rest(rest.length) + '</button>' : '') +
+        artList(as.slice(0, 5), q)
+      : '<div class="snone"><b>' + T.none(esc(q)) + '</b><p>' + T.noneHint + '</p>' + groupTags(d) + '</div>' + artList((d.arts || []).slice(0, 3));
+    items = visible(); act = r.length || as.length ? 0 : -1; paintAct();
   }).catch(() => {
     list.innerHTML = '<div class="snone"><b>' + T.fail + '</b><p>' + T.failHint(base + T.cat) + '</p></div>';
   });
@@ -262,6 +302,14 @@
       else if (ev.key === 'ArrowUp') { ev.preventDefault(); act = Math.max(act - 1, 0); paintAct(); }
       else if (ev.key === 'Enter' && items[act]) { ev.preventDefault(); location.href = items[act].href; }
       else if (ev.key === 'Escape') close();
+    });
+    list.addEventListener('click', (ev) => {
+      const b = ev.target.closest('.srest');
+      if (!b) return;
+      b.previousElementSibling.hidden = false;
+      b.remove();
+      items = visible();
+      if (items[5]) { act = 5; paintAct(); }
     });
     list.addEventListener('mousemove', (ev) => {
       const a = ev.target.closest('.sr');
@@ -419,6 +467,34 @@
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
     addEventListener('resize', upd, { passive: true });
     upd();
+  }
+  // ---------------------------------------------------------------- exercise page: the jump button of the section in view
+  const jump = $$('.xnav a');
+  if (jump.length) {
+    const secs = jump.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+    let wait = false;
+    const upd = () => {
+      wait = false;
+      let cur = -1;
+      secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < Math.max(120, innerHeight * 0.3)) cur = i; });
+      const last = secs[secs.length - 1];
+      if (last && last.getBoundingClientRect().bottom < 60) cur = -1;  // past the last section
+      jump.forEach((a, i) => { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener('resize', upd, { passive: true });
+    upd();
+    // The jump is smooth unless the reader asked for less motion; the address keeps the section.
+    document.addEventListener('click', (ev) => {
+      const a = ev.target.closest && ev.target.closest('.xnav a, .xstats a');
+      const s = a && document.getElementById(a.getAttribute('href').slice(1));
+      if (!s) return;
+      ev.preventDefault();
+      s.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      try { history.replaceState(history.state, '', a.getAttribute('href')); } catch (_) { /* file page */ }
+      s.setAttribute('tabindex', '-1');
+      s.focus({ preventScroll: true });
+    });
   }
   const copyText = (s) => {
     const t = document.createElement('textarea');
