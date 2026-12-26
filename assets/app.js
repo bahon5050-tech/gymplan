@@ -12,7 +12,7 @@
     recent: 'Recently viewed', groups: 'Muscle groups', tools: 'Tools',
     none: (q) => 'Nothing found for “' + q + '”', noneHint: 'Try something shorter: “press”, “squat”, “row”. Or choose a muscle group:',
     fail: 'Could not load the list', failHint: (u) => 'Check your connection. All exercises are <a href="' + u + '">in the catalog</a>.',
-    arts: 'Articles', min: (n) => n + ' min read', rest: (n) => 'Show ' + n + ' more',
+    all: (n) => 'Show all ' + n, arts: 'Articles', min: (n) => n + ' min read', rest: (n) => 'Show ' + n + ' more',
     search: 'Search', find: 'Exercise or article', close: 'Close search', also: 'Also works in:', more: (k) => k + ' more',
     kg: ' kg', w0: 'Enter a weight', w500: 'No more than 500 kg', r0: 'Enter the reps', r12: 'The formula does not work above 12 reps: too inaccurate',
     copied: 'Link copied', nocopy: 'Could not copy: ',
@@ -22,7 +22,7 @@
     recent: 'Недавно смотрели', groups: 'Группы мышц', tools: 'Инструменты',
     none: (q) => 'Ничего не нашли по «' + q + '»', noneHint: 'Попробуйте короче: «жим», «присед», «тяга». Или выберите группу мышц:',
     fail: 'Не удалось загрузить список', failHint: (u) => 'Проверьте интернет. Все упражнения — <a href="' + u + '">в каталоге</a>.',
-    arts: 'Статьи', min: (n) => n + ' мин чтения', rest: (n) => 'Показать ещё ' + n,
+    all: (n) => 'Показать все ' + n, arts: 'Статьи', min: (n) => n + ' мин чтения', rest: (n) => 'Показать ещё ' + n,
     search: 'Поиск', find: 'Упражнение или статья', close: 'Закрыть поиск', also: 'Также работает:', more: (k) => 'Ещё ' + k,
     kg: ' кг', w0: 'Введите вес', w500: 'Не больше 500 кг', r0: 'Введите повторения', r12: 'Больше 12 повторений формула не считает: слишком неточно',
     copied: 'Ссылка скопирована', nocopy: 'Не удалось скопировать: ',
@@ -354,7 +354,8 @@
     const panel = (z, d) => {
       const prim = z.p.map((i) => d.by[i]).filter(Boolean), sec = z.s.map((i) => d.by[i]).filter(Boolean);
       return '<div class="zhead"><div><b>' + esc(z.n) + '</b><small>' + words(prim.length) + '</small></div><a class="more" href="' + z.u +
-        '">' + esc(z.gn) + ' →</a></div><div class="alts list">' + prim.map(card).join('') + '</div>' +
+        '">' + esc(z.gn) + ' →</a></div><div class="fold cut"><div class="alts list">' + prim.map(card).join('') + '</div>' +
+        (prim.length > 4 ? '<button type="button" class="xmore' + (prim.length <= 6 ? ' few' : '') + '" data-more>' + T.all(prim.length) + '</button>' : '') + '</div>' +
         (sec.length ? '<p class="also">' + T.also + '</p><div class="tags' + (sec.length > ALSO ? ' cut' : '') + '">' +
           sec.map((x) => '<a href="' + x.u + '">' + esc(x.n) + '</a>').join('') +
           (sec.length > ALSO ? '<button type="button" class="tmore" data-tmore>' + T.more(sec.length - ALSO) + '</button>' : '') + '</div>' : '');

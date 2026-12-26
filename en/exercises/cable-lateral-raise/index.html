@@ -584,6 +584,118 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
 @media(max-width:359px){.tabs a{font-size:10.5px}.xnav .w2{gap:2px;padding-left:8px;padding-right:8px}.xnav a{font-size:14.5px;padding:0 6px}}
 .xsec:focus{outline:none}
 @media(max-width:399px){.mast .brand span{display:block;width:min-content;white-space:normal;font-size:13px;line-height:1.1;letter-spacing:.06em}}
+/* two rows of cards, then the button */
+.xmore,.wideall{display:none}
+.js .fold.cut>.xmore{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:18px 0 0;padding:0 18px;border:1px solid #FFD5BC;border-radius:16px;background:#FFF1E6;color:#B03A0A;font:700 16px/1 O,"Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:border-color .2s}
+.js .fold.cut>.xmore:hover{border-color:#FF8A3D}
+@media(max-width:639px){.js .fold.cut>div>:nth-child(n+5){display:none}}
+@media(min-width:640px){.js .fold.cut>div.alts>:nth-child(n+7){display:none}.js .fold.cut>.alts+.xmore.few{display:none}}
+@media(min-width:640px) and (max-width:1039px){.js .fold.cut>div.exg>:nth-child(n+9){display:none}.js .fold.cut>.exg+.xmore.few{display:none}}
+@media(min-width:1040px){.js .fold.cut>div.exg>:nth-child(n+7){display:none}.js .fold.cut>.exg+.xmore.few{display:none}}
+/* catalog: filters stay on top of the list */
+.xcat .emptybox{margin-top:18px}
+.xcat .cnt{margin-left:0;color:#E5500E}
+.js .xcat.filtered .fold>div>:not([hidden]){display:block}
+.js .xcat.filtered .fold>.xmore{display:none}
+.xfilt{position:sticky;top:0;z-index:20;margin:0 -16px 6px;padding:8px 0;background:rgba(255,255,255,.97);box-shadow:0 14px 18px -20px rgba(11,13,20,.7)}
+html:not(.js) .xfilt{display:none}
+.apage .xfilt .filters{margin:0;padding:0 16px;flex-wrap:nowrap;overflow-x:auto}
+.apage .xfilt .filters+.filters{margin-top:8px}
+.xg{margin-top:26px}
+.xcat .xg h3{margin:0 0 14px;font-size:23px}
+.xcat .xg h3 a{display:flex;align-items:center;gap:10px;min-height:44px}
+.xcat .xg h3 i{font:700 18px/1 system-ui,sans-serif;color:#E5500E}
+@media(min-width:880px){.xfilt{margin:0 0 6px}.apage .xfilt .filters{padding:0;flex-wrap:wrap;gap:6px}.apage .xfilt .filters button{padding:0 11.5px;font-size:13.5px;letter-spacing:.03em}}
+/* phones: rows to swipe instead of tall columns */
+@media(max-width:719px){
+ .swipe .tiles,.swipe .groups,.swipe .feats{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;margin:0 -16px;padding:2px 16px 26px;scroll-padding:0 16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .swipe .groups{grid-auto-columns:40%}
+ .swipe .tiles::-webkit-scrollbar,.swipe .groups::-webkit-scrollbar,.swipe .feats::-webkit-scrollbar{display:none}
+ .swipe .tiles>*,.swipe .groups>*,.swipe .feats>*{scroll-snap-align:start}
+ .swipe .more{margin-top:0}
+ .apage .feat b{font-size:22px}
+}
+.apage .wideall{display:flex;justify-content:center;gap:10px;margin-top:22px;background:#16181E;color:#fff;border-color:#16181E}
+.apage .wideall span{color:#FF8A3D}
+/* free and paid */
+.plans{display:grid;gap:12px;margin-top:16px}
+.plans>div{padding:20px;border-radius:22px;background:#F6F7F9;border:1px solid #E7E9EE}
+.plans .pfree{background:linear-gradient(180deg,#FFF1E6,#FFF8F3);border-color:#FFB98F}
+.plans h3{margin:0;font:700 25px/1.1 O,"Arial Narrow",sans-serif;text-transform:uppercase;color:#16181E}
+.plans .pfree h3{color:#C2410C}
+.plans p{margin:5px 0 14px;font-size:14.5px;line-height:1.4;color:#5B6070}
+.plans ul{list-style:none;margin:0;padding:0}
+.plans li{position:relative;padding:5px 0 5px 32px;font-size:16.5px;line-height:1.45;color:#23262E}
+.plans li::before{content:"";position:absolute;left:6px;top:.66em;width:7px;height:12px;border-right:2.5px solid #8A90A0;border-bottom:2.5px solid #8A90A0;transform:rotate(42deg)}
+.plans .pfree li::before{border-color:#E5500E}
+@media(min-width:720px){.plans{grid-template-columns:1fr 1fr}.plans>div{padding:26px}}
+/* targets for a thumb: 44 px */
+.apage .filters button{min-height:44px;padding:0 17px}
+.xtags a,.apage .tags a,.tmore{display:inline-flex;align-items:center;min-height:44px}
+.apage .more{min-height:44px;align-items:center;margin-top:12px}
+.acrumbs a{display:inline-block;padding:12px 0;margin:-12px 0}
+.mast .get{min-height:44px;display:grid;place-items:center;padding-top:0;padding-bottom:0}
+.mast .ib,.mast .lang{height:44px;min-width:44px}
+@media(max-width:879px){.macts .ib,.macts .lang{min-width:44px}.xfoot nav{gap:0}.xfoot h4{margin-bottom:6px}.xfoot nav a{display:flex;align-items:center;min-height:44px}.fbot .fl{display:inline-flex;align-items:center;min-height:44px}}
+@media(max-width:719px){.xfoot .fgrid{grid-template-rows:auto auto 1fr}.xfoot nav:nth-of-type(2){grid-column:2;grid-row:2/4}.xfoot nav:nth-of-type(3){grid-column:1;grid-row:3}}
+.xcat .emptybox button{margin-top:16px}
+/* home: the first screen. Orange field, black gym plate, real app screens in phones */
+.home .mnav{background:#000}
+.home .mnav a:hover{border-bottom-color:#FF6A1F}
+.hhero{position:relative;overflow:hidden;color:#160A03;background:radial-gradient(90% 46% at 50% 64%,#FF8436,transparent 75%),linear-gradient(180deg,#F25A13,#EC520D)}
+.hhgrid{padding-top:22px;padding-bottom:26px}
+.hhgrid>*{min-width:0}
+.hhtext{position:relative;z-index:1}
+.hhero .atitle{margin:0 0 12px;text-shadow:none;font-size:clamp(39px,12.4vw,84px);line-height:1.03;letter-spacing:-.01em;color:#fff}
+.hhero .atitle em{color:#160A03;white-space:nowrap;display:block}
+.hhlead{margin:0 0 16px;max-width:520px;font-size:17px;line-height:1.45;font-weight:500}
+.hhero .btns{margin:0}
+.hhero .btn{width:100%;justify-content:center;background:#0B0D14;box-shadow:0 16px 30px -14px rgba(40,10,0,.75)}
+.hhero .btn2{display:none}
+.hhfree{margin:10px 0 0;font-size:14.5px;line-height:1.4;font-weight:600;text-align:center}
+.appshow{position:relative;margin-top:38px;--w:min(58vw,250px)}
+.bigdisc{position:absolute;left:50%;top:calc(var(--w)*1.06);width:calc(var(--w)*2.36);height:auto;margin-left:calc(var(--w)*-1.18);transform:translateY(-50%) rotate(var(--turn,0deg));transition:transform .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 26px 30px rgba(70,18,0,.5))}
+.phns{position:relative;height:calc(var(--w)*2.13);touch-action:pan-y}
+.phn{position:absolute;left:50%;top:0;width:var(--w);margin-left:calc(var(--w)/-2);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .3s}
+.phn>div{position:relative;overflow:hidden;border-radius:calc(var(--w)*.13);border:calc(var(--w)*.026) solid #05060A;background:#05060A;box-shadow:0 0 0 1.5px #3B3F4C,0 34px 50px -22px rgba(40,8,0,.8)}
+.phn>div::after{content:"";position:absolute;left:50%;top:1.1%;width:4.4%;aspect-ratio:1;border-radius:50%;margin-left:-2.2%;background:#000}
+.phn img{display:block;width:100%;height:auto;border-radius:calc(var(--w)*.1);-webkit-user-drag:none;user-select:none}
+.phn .live{position:absolute;left:7%;top:4.225%;width:86%;border-radius:0;clip-path:inset(10% 23% 1% 30%)}
+.phn[data-p=c]{z-index:3}
+.phn[data-p=l]{z-index:2;transform:translateX(-64%) scale(.8) rotate(-7deg);cursor:pointer}
+.phn[data-p=r]{z-index:2;transform:translateX(64%) scale(.8) rotate(7deg);cursor:pointer}
+.phn[data-p=n]{z-index:1;transform:scale(.7);opacity:0;visibility:hidden}
+.stabs{position:relative;display:flex;justify-content:center;gap:2px;margin:30px -8px 0}
+.stabs button{flex:0 1 auto;min-height:44px;padding:0 9px;border:0;border-bottom:3px solid rgba(22,10,3,.22);background:none;color:#160A03;font:700 15px/1 O,"Arial Narrow",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.stabs button[aria-pressed=true]{color:#fff;background:#0B0D14;border-bottom-color:#0B0D14;border-radius:12px}
+.scaps{min-height:52px;margin:10px auto 0;max-width:340px;text-align:center;font-size:16.5px;line-height:1.45;font-weight:600}
+.scaps p{margin:0}
+.hhfoot{margin-top:14px;padding-top:16px;border-top:2px solid rgba(22,10,3,.2)}
+.hhfoot .xstats div{padding:0;background:none;border:0;border-radius:0}
+.hhfoot .xstats b{font-size:36px;text-shadow:none}
+.hhfoot .xstats small{margin-top:5px;font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none;color:#160A03}
+.hhfoot>p{margin:16px 0 0;font-size:13px;line-height:1.4;text-align:center}
+.hhero :focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .phn[data-p=l],.phn[data-p=r]{animation:fan .8s .15s cubic-bezier(.2,.8,.2,1) backwards}
+ .moved .phn{animation:none!important}
+ @keyframes fan{from{transform:scale(.8)}}
+}
+@media(prefers-reduced-motion:reduce){.phn,.bigdisc{transition:none}}
+@media(max-width:359px){.stabs button{font-size:13.5px;padding:0 6px}}
+@media(min-width:600px) and (max-width:1079px){.hhero .btn{width:auto}.hhero .btn2{display:inline-flex;background:none;border:2px solid #160A03;color:#160A03}.hhfree{text-align:left}.appshow{--w:270px}}
+@media(min-width:1080px){
+ .hhgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);grid-template-rows:1fr auto auto 1fr;grid-template-areas:". s" "t s" "f s" ". s";column-gap:32px;padding-top:44px;padding-bottom:36px}
+ .hhtext{grid-area:t}.appshow{grid-area:s;margin:0;--w:clamp(230px,21.5vw,268px)}.hhfoot{grid-area:f;max-width:520px;margin-top:34px}
+ .hhero .atitle{font-size:clamp(58px,5.4vw,70px);margin-bottom:20px}
+ .hhlead{font-size:20px;margin-bottom:26px}
+ .hhero .btns{flex-wrap:nowrap;gap:9px}.hhero .btn,.hhero .btn2{width:auto;font-size:13.5px;letter-spacing:.03em;padding:18px;white-space:nowrap}.hhero .btn2{display:inline-flex;background:none;border:2px solid #160A03;color:#160A03}
+ .hhero .btn2:hover{background:#160A03;color:#fff}
+ .hhfree{text-align:left;font-size:16px;margin-top:14px}
+ .hhfoot .xstats div,.hhfoot>p{text-align:left}.hhfoot .xstats b{font-size:44px}
+ .phn[data-p=l]{transform:translateX(-72%) scale(.84) rotate(-8deg)}.phn[data-p=r]{transform:translateX(72%) scale(.84) rotate(8deg)}
+ .stabs button{padding:0 14px;font-size:17px}.scaps{max-width:none;min-height:28px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gym Plan", "item": "https://bahon5050-tech.github.io/gymplan/en/"}, {"@type": "ListItem", "position": 2, "name": "Exercises", "item": "https://bahon5050-tech.github.io/gymplan/en/exercises/"}, {"@type": "ListItem", "position": 3, "name": "Shoulders", "item": "https://bahon5050-tech.github.io/gymplan/en/exercises/shoulders/"}, {"@type": "ListItem", "position": 4, "name": "Cable lateral raise", "item": "https://bahon5050-tech.github.io/gymplan/en/exercises/cable-lateral-raise/"}]}, {"@type": "WebPage", "name": "Cable lateral raise: how to do it, muscles worked, mistakes", "description": "Cable lateral raise: how to do it — 6 steps with an animation, the muscles worked, 4 common mistakes and how to fix them.", "inLanguage": "en", "url": "https://bahon5050-tech.github.io/gymplan/en/exercises/cable-lateral-raise/", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://bahon5050-tech.github.io/gymplan/ru/uprazhneniya/otvedenie-ruki-v-bloke/otvedenie-ruki-v-bloke.webp"}}]}</script>
 </head>
@@ -698,21 +810,63 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
   }
 })();
 (function () {
-  var btns = document.querySelectorAll('[data-f]');
-  if (!btns.length) return;
-  var cards = document.querySelectorAll('.ex[data-eq]'), empty = document.querySelector('.empty');
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.getAttribute('data-f'), shown = 0;
-      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      cards.forEach(function (c) {
-        var on = f === 'all' || c.getAttribute('data-eq').split('|').indexOf(f) >= 0;
-        c.hidden = !on;
-        if (on) shown++;
-      });
-      if (empty) empty.hidden = shown > 0;
-    });
+  // Long grids start with two rows; «Показать все N» opens the rest and moves the focus to the first new card.
+  document.querySelectorAll('.fold').forEach(function (f) { f.classList.add('cut'); });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-more]');
+    if (!b) return;
+    var f = b.parentNode, cards = f.firstElementChild.children, next = null;
+    for (var i = 0; i < cards.length && !next; i++) if (!cards[i].offsetParent) next = cards[i];
+    f.classList.remove('cut');
+    if (next) next.focus({ preventScroll: true });
   });
+})();
+(function () {
+  // Filters: equipment on a group page; muscle group and equipment in the catalog.
+  var eqs = document.querySelectorAll('[data-f]'), grs = document.querySelectorAll('[data-fg]');
+  if (!eqs.length) return;
+  var cat = document.querySelector('[data-catalog]'), empty = document.querySelector('.empty, [data-xempty]');
+  var cards = document.querySelectorAll('.ex[data-eq]'), num = document.querySelector('[data-xcount]');
+  var st = { f: 'all', g: 'all' };
+  var press = function (btns, attr, v, move) {
+    btns.forEach(function (x) {
+      var on = x.getAttribute(attr) === v, row = x.parentNode;
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on && move) row.scrollLeft = x.offsetLeft - (row.clientWidth - x.offsetWidth) / 2;
+    });
+  };
+  var apply = function (user) {
+    var shown = 0;
+    press(eqs, 'data-f', st.f, cat); press(grs, 'data-fg', st.g, cat);
+    cards.forEach(function (c) {
+      var sec = cat && c.closest('.xg');
+      var on = (st.f === 'all' || c.getAttribute('data-eq').split('|').indexOf(st.f) >= 0) &&
+        (!sec || st.g === 'all' || sec.getAttribute('data-g') === st.g);
+      c.hidden = !on;
+      if (on) shown++;
+    });
+    if (cat) {
+      // With a filter on, everything that fits is shown at once.
+      cat.classList.toggle('filtered', st.f !== 'all' || st.g !== 'all');
+      cat.querySelectorAll('.xg').forEach(function (s) { s.hidden = !s.querySelector('.ex:not([hidden])'); });
+      if (num) num.textContent = shown;
+      if (user) {
+        var top = cat.querySelector('[data-xfilt]');
+        if (top.getBoundingClientRect().top <= 1) cat.scrollIntoView();
+        // «Back» from an exercise returns to the same filters.
+        try { history.replaceState(Object.assign({}, history.state, { gpF: st }), ''); } catch (_) { /* old browser */ }
+      }
+    }
+    if (empty) empty.hidden = shown > 0;
+  };
+  var bind = function (btns, attr, key) {
+    btns.forEach(function (b) { b.addEventListener('click', function () { st[key] = b.getAttribute(attr); apply(true); }); });
+  };
+  bind(eqs, 'data-f', 'f'); bind(grs, 'data-fg', 'g');
+  if (!cat) return;
+  cat.querySelector('[data-xreset]').addEventListener('click', function () { st = { f: 'all', g: 'all' }; apply(true); });
+  var old = history.state && history.state.gpF;
+  if (old) { st = { f: old.f, g: old.g }; apply(false); }
 })();
 (function () {
   // «EN» / «RU»: the reader's choice; the root page opens this site next time.
@@ -721,7 +875,44 @@ body.ed{background:#fff;color:#16181E;font:18px/1.7 system-ui,-apple-system,Robo
     if (a) { try { localStorage.setItem('gp.lang', a.getAttribute('data-lang')); } catch (_) { /* blocked */ } }
   });
 })();
+(function () {
+  // Home, first screen: tabs, a swipe or a side phone bring another app screen to the front.
+  var box = document.querySelector('[data-show]');
+  if (!box) return;
+  var ph = box.querySelectorAll('.phn'), tabs = box.querySelectorAll('[data-si]'), caps = box.querySelectorAll('.scaps p');
+  var n = ph.length, cur = 1, turn = 0;
+  var go = function (i) {
+    i = (i + n) % n;
+    if (i === cur) return;
+    turn += ((i - cur + n) % n <= n / 2 ? -1 : 1) * 60;
+    cur = i;
+    box.classList.add('moved');
+    box.style.setProperty('--turn', turn + 'deg');
+    ph.forEach(function (p, k) {
+      var d = (k - cur + n) % n;
+      p.setAttribute('data-p', d === 0 ? 'c' : d === 1 ? 'r' : d === n - 1 ? 'l' : 'n');
+    });
+    tabs.forEach(function (t, k) { t.setAttribute('aria-pressed', k === cur); });
+    caps.forEach(function (c, k) { c.hidden = k !== cur; });
+  };
+  tabs.forEach(function (t, k) { t.addEventListener('click', function () { go(k); }); });
+  var x0 = null, moved = false, area = box.querySelector('.phns');
+  area.addEventListener('pointerdown', function (ev) { x0 = ev.clientX; moved = false; });
+  addEventListener('pointerup', function (ev) {
+    if (x0 === null) return;
+    var d = ev.clientX - x0;
+    x0 = null;
+    if (Math.abs(d) > 36) { moved = true; go(cur + (d < 0 ? 1 : -1)); }
+  });
+  addEventListener('pointercancel', function () { x0 = null; });
+  area.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
+  area.addEventListener('click', function (ev) {
+    var p = ev.target.closest('.phn');
+    if (p && !moved) go(+p.getAttribute('data-i'));
+    moved = false;
+  });
+})();
 </script>
-<script src="/gymplan/assets/app.js?v=9a9709b9" defer></script>
+<script src="/gymplan/assets/app.js?v=f62e4fc7" defer></script>
 </body>
 </html>
